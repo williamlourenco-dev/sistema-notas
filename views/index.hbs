@@ -1,5 +1,6 @@
 <h1>Notas</h1>
 <p><a href="/">Home</a> | <a href="/sobre">Sobre</a> | <a href="/nota/cria">Criar Nota</a></p>
+{{#if notas}}
 <table>
     <tr>
         <th>Chave</th>
@@ -21,3 +22,9 @@
     </tr>
     {{/each}}
 </table>
+{{else}}
+<div class="aviso_sem_notas">
+    <p><b><i>Ainda não há nenhuma nota cadastrada.</i></b></p>
+    <p><a href="/nota/cria">Cadastre a sua primeira nota.</a></p>
+</div>
+{{/if}}

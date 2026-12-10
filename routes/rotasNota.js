@@ -17,8 +17,11 @@ router.get('/altera/:chave_nota', controllerNota.altera_get);
 /* POST Altera Nota. */
 router.post('/altera/:chave_nota', controllerNota.altera_post);
 
-/* GET Exclui Nota. */
-router.get('/deleta/:chave_nota', controllerNota.deleta);
+/* GET Confirma Exclusão da Nota. */
+router.get('/deleta/:chave_nota', controllerNota.deleta_get);
+
+/* POST Exclui Nota. */
+router.post('/deleta/:chave_nota', controllerNota.deleta_post);
 
 /* GET Nota Lida. */
 router.get('/lida/:chave_nota', controllerNota.lida);

@@ -27,3 +27,31 @@ td:first-child, td:last-child {
 .nao_lida {
   font-weight: bold;
 }
+
+.aviso_sem_notas {
+  margin-top: 30px;
+}
+
+input[name="importancia"] {
+  width: 55px;
+}
+
+button, a.botao {
+  display: inline-block;
+  vertical-align: middle;
+  font: inherit;
+  font-size: 13px;
+  line-height: normal;
+  padding: 3px 8px;
+  color: #000000;
+  background-color: #efefef;
+  border: 1px solid #767676;
+  border-radius: 3px;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+button:hover, a.botao:hover {
+  background-color: #e5e5e5;
+}

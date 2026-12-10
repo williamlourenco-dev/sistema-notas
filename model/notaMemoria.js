@@ -3,12 +3,12 @@ var Nota = require("./modelos.js")
 const lista_notas = [] //será um vetor de objetos do tipo Nota
 class NotaMemoria {
     // métodos assíncronos para simular os métodos de um ORM
-    async atualiza(chave, titulo, texto, lida) {
-        lista_notas[chave] = new Nota(chave, titulo, texto, lida)
+    async atualiza(chave, titulo, texto, lida, importancia) {
+        lista_notas[chave] = new Nota(chave, titulo, texto, lida, importancia)
         return lista_notas[chave];
     }
-    async cria(chave, titulo, texto) {
-        lista_notas[chave] = new Nota(chave, titulo, texto, false)
+    async cria(chave, titulo, texto, importancia) {
+        lista_notas[chave] = new Nota(chave, titulo, texto, false, importancia)
         return lista_notas[chave]
     }
     async consulta(chave) {
