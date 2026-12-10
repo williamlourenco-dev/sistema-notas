@@ -9,6 +9,18 @@ exports.cria_get = async function (req, res) {
     res.render('criaNota', contexto);
 }
 
+// cria e já exporta a função que será responsável pela criação de notas de teste
+exports.cria_teste = async function (req, res) {
+    await notas.cria('nota_1', "Olá Mundo, Notas", "Esta é uma nota para testar as funcionalidades da aplicação de notas.", 1);
+    await notas.atualiza('nota_1', "Olá Mundo, Notas", "Esta é uma nota para testar as funcionalidades da aplicação de notas.", true, 1);
+    await notas.cria('nota_avaliacao', "Tópicos para Avaliação", "Anotações de tópicos importantes para as avaliações da disciplina.", 5);
+    await notas.cria('nota_projeto', "Texto para Utilizar na Criação de Projeto", "Ideias e requisitos iniciais para o desenvolvimento do projeto da disciplina.", 3);
+    await notas.cria('importante', "Pontos de Atenção para Disciplina", "Revisar conteúdos semanais, entregar os exercícios no prazo e praticar Express e Bootstrap.", 4);
+
+    // redireciona para a página principal
+    res.redirect('/');
+}
+
 // cria e já exporta a função que será responsável pela criação de nota
 exports.cria_post = async function (req, res) {
     // obtém as informações do formulário
@@ -81,22 +93,8 @@ exports.altera_post = async function (req, res) {
     res.redirect('/');
 }
 
-// cria e já exporta a função que será responsável pela confirmação de exclusão da nota
-exports.deleta_get = async function (req, res) {
-    //informação passada como parâmetro na url
-    var chave = req.params.chave_nota
-    var nota = await notas.consulta(chave);
-    contexto = {
-        titulo_pagina: "Confirma Exclusão da Nota",
-        chave: nota.chave,
-        titulo: nota.titulo,
-    }
-    // renderiza o arquivo dentro da pasta view
-    res.render('deletaNota', contexto);
-}
-
 // cria e já exporta a função que será responsável pela exclusão da nota
-exports.deleta_post = async function (req, res) {
+exports.deleta = async function (req, res) {
     //informação passada como parâmetro na url
     var chave = req.params.chave_nota
     await notas.deleta(chave);

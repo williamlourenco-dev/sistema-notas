@@ -1,30 +1,32 @@
-<h1>Notas</h1>
-<p><a href="/">Home</a> | <a href="/sobre">Sobre</a> | <a href="/nota/cria">Criar Nota</a></p>
 {{#if notas}}
-<table>
-    <tr>
-        <th>Chave</th>
-        <th>Título</th>
-        <th>Alterar Status</th>
-    </tr>
-    <!-- each é como um laço for, percorrendo todas as notas -->
-    {{#each notas}}
-    <tr{{#unless this.lida}} class="nao_lida" {{/unless}}>
-        <td>{{this.chave}}</td>
-        <td><a href="/nota/consulta/{{this.chave}}">{{this.titulo}}</a></td>
-        <td>
-            {{#if this.lida}}
-            <a href="/nota/naolida/{{this.chave}}">não lida</a>
-            {{else}}
-            <a href="/nota/lida/{{this.chave}}">lida</a>
-            {{/if}}
-        </td>
-        </tr>
-        {{/each}}
-</table>
+<div class="row border bg-light fw-semibold text-center py-2 align-items-center">
+    <div class="d-none d-lg-block col-lg-2">Chave</div>
+    <div class="col-12 col-md-10 col-lg-8">Título</div>
+    <div class="d-none d-md-block col-md-2">Alterar Status</div>
+</div>
+<!-- each é como um laço for, percorrendo todas as notas -->
+{{#each notas}}
+<div
+    class="row border-start border-end border-bottom py-2 align-items-center linha-nota {{#unless this.lida}}nao_lida{{/unless}}">
+    <div class="d-none d-lg-block col-lg-2 text-center">{{this.chave}}</div>
+    <div class="col-12 col-md-10 col-lg-8">
+        <a href="/nota/consulta/{{this.chave}}" class="text-decoration-none">{{this.titulo}}</a>
+    </div>
+    <div class="d-none d-md-block col-md-2 text-center">
+        {{#if this.lida}}
+        <a href="/nota/naolida/{{this.chave}}" title="Marcar como não lida"><i class="bi bi-envelope-open"></i></a>
+        {{else}}
+        <a href="/nota/lida/{{this.chave}}" title="Marcar como lida"><i class="bi bi-envelope-fill"></i></a>
+        {{/if}}
+    </div>
+</div>
+{{/each}}
 {{else}}
 <div class="aviso_sem_notas">
     <p><b><i>Ainda não há nenhuma nota cadastrada.</i></b></p>
-    <p><a href="/nota/cria">Cadastre a sua primeira nota.</a></p>
+    <p>
+        <a href="/nota/cria">Cadastre a sua primeira nota</a> ou
+        <a href="/nota/criateste">crie notas de teste</a>.
+    </p>
 </div>
 {{/if}}

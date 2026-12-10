@@ -2,6 +2,9 @@ var express = require('express');
 var router = express.Router();
 var controllerNota = require('../controller/controllerNota.js')
 
+/* GET Cria Notas de Teste. */
+router.get('/criateste', controllerNota.cria_teste);
+
 /* GET Cria Nota. */
 router.get('/cria', controllerNota.cria_get);
 
@@ -17,11 +20,8 @@ router.get('/altera/:chave_nota', controllerNota.altera_get);
 /* POST Altera Nota. */
 router.post('/altera/:chave_nota', controllerNota.altera_post);
 
-/* GET Confirma Exclusão da Nota. */
-router.get('/deleta/:chave_nota', controllerNota.deleta_get);
-
-/* POST Exclui Nota. */
-router.post('/deleta/:chave_nota', controllerNota.deleta_post);
+/* GET Exclui Nota. */
+router.get('/deleta/:chave_nota', controllerNota.deleta);
 
 /* GET Nota Lida. */
 router.get('/lida/:chave_nota', controllerNota.lida);

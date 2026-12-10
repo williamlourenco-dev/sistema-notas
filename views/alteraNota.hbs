@@ -1,17 +1,29 @@
-<h2>Alteração de nota de texto</h2>
-<form method='POST' action='/nota/altera/{{chave}}'>
-    <p><label for="chave">Chave</label></p>
-    <p><input type='text' name='chave' value="{{chave}}" size="30" readonly /></p>
-    <p><label for="titulo">Título</label></p>
-    <p><input type='text' name='titulo' value="{{titulo}}" size="60" /></p>
-    <p><label for="importancia">Importância da Nota</label></p>
-    <p><input type='number' name='importancia' value="{{importancia}}" min="1" max="5" required /></p>
-    <p><label for="texto">Texto da Nota</label></p>
-    <p><textarea rows="5" cols="57" name='texto'>{{texto}}</textarea></p>
-    <p>
-        <input type='checkbox' name='lida' id='lida' {{#if lida}}checked{{/if}} />
-        <label for="lida">Nota Lida</label>
-    </p>
-    <button type="submit">Alterar</button>
-    <a href="/nota/consulta/{{chave}}" class="botao">Cancelar</a>
+<h2 class="mb-4">Alteração de nota de texto</h2>
+<form method="POST" action="/nota/altera/{{chave}}" class="row g-3">
+    <div class="col-12 col-md-6 col-lg-2">
+        <label for="chave" class="form-label">Chave</label>
+        <input type="text" class="form-control" id="chave" name="chave" value="{{chave}}" readonly />
+    </div>
+    <div class="col-12 col-md-6 col-lg-2">
+        <label for="importancia" class="form-label">Importância</label>
+        <input type="number" class="form-control" id="importancia" name="importancia" value="{{importancia}}" min="1" max="5" required />
+    </div>
+    <div class="col-12 col-md-12 col-lg-8">
+        <label for="titulo" class="form-label">Título</label>
+        <input type="text" class="form-control" id="titulo" name="titulo" value="{{titulo}}" required />
+    </div>
+    <div class="col-12">
+        <label for="texto" class="form-label">Texto da Nota</label>
+        <textarea class="form-control" id="texto" name="texto" rows="5">{{texto}}</textarea>
+    </div>
+    <div class="col-12">
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="lida" id="lida" {{#if lida}}checked{{/if}} />
+            <label class="form-check-label" for="lida">Nota Lida</label>
+        </div>
+    </div>
+    <div class="col-12 mt-3">
+        <button type="submit" class="btn btn-success">Alterar</button>
+        <a href="/nota/consulta/{{chave}}" class="btn btn-secondary">Cancelar</a>
+    </div>
 </form>

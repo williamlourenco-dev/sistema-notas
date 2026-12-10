@@ -1,33 +1,3 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
-}
-
-a {
-  color: #00B7FF;
-}
-
-table,
-th,
-td {
-  border-collapse: collapse;
-  border: 1px solid black;
-}
-
-table {
-  margin-top: 80px;
-  width: 80%;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-
-
-td:first-child,
-td:last-child {
-  text-align: center;
-}
-
 .nao_lida {
   font-weight: bold;
 }
@@ -36,28 +6,6 @@ td:last-child {
   margin-top: 30px;
 }
 
-input[name="importancia"] {
-  width: 55px;
-}
-
-button,
-a.botao {
-  display: inline-block;
-  vertical-align: middle;
-  font: inherit;
-  font-size: 13px;
-  line-height: normal;
-  padding: 3px 8px;
-  color: #000000;
-  background-color: #efefef;
-  border: 1px solid #767676;
-  border-radius: 3px;
-  text-decoration: none;
-  cursor: pointer;
-  box-sizing: border-box;
-}
-
-button:hover,
-a.botao:hover {
-  background-color: #e5e5e5;
+.linha-nota:hover {
+  background-color: rgba(0, 0, 0, 0.05);
 }
