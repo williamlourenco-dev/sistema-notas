@@ -6,3 +6,24 @@ body {
 a {
   color: #00B7FF;
 }
+
+table {
+  border-collapse: collapse;
+  margin-top: 30px;
+}
+
+table, th, td {
+  border: 1px solid black;
+}
+
+th, td {
+  padding: 4px 8px;
+}
+
+td:first-child, td:last-child {
+  text-align: center;
+}
+
+.nao_lida {
+  font-weight: bold;
+}

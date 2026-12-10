@@ -1,10 +1,23 @@
 <h1>Notas</h1>
 <p><a href="/">Home</a> | <a href="/sobre">Sobre</a> | <a href="/nota/cria">Criar Nota</a></p>
-<ul>
+<table>
+    <tr>
+        <th>Chave</th>
+        <th>Título</th>
+        <th>Alterar Status</th>
+    </tr>
     <!-- each é como um laço for, percorrendo todas as notas -->
     {{#each notas}}
-    <li>{{this.chave}}:
-        <a href="/nota/consulta/{{this.chave}}">{{this.titulo}}</a>
-    </li>
+    <tr{{#unless this.lida}} class="nao_lida"{{/unless}}>
+        <td>{{this.chave}}</td>
+        <td><a href="/nota/consulta/{{this.chave}}">{{this.titulo}}</a></td>
+        <td>
+            {{#if this.lida}}
+            <a href="/nota/naolida/{{this.chave}}">não lida</a>
+            {{else}}
+            <a href="/nota/lida/{{this.chave}}">lida</a>
+            {{/if}}
+        </td>
+    </tr>
     {{/each}}
-</ul>
+</table>

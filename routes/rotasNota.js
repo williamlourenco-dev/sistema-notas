@@ -20,4 +20,10 @@ router.post('/altera/:chave_nota', controllerNota.altera_post);
 /* GET Exclui Nota. */
 router.get('/deleta/:chave_nota', controllerNota.deleta);
 
+/* GET Nota Lida. */
+router.get('/lida/:chave_nota', controllerNota.lida);
+
+/* GET Nota Não Lida. */
+router.get('/naolida/:chave_nota', controllerNota.naolida);
+
 module.exports = router;
