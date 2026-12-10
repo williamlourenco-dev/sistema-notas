@@ -9,7 +9,7 @@
     </tr>
     <!-- each é como um laço for, percorrendo todas as notas -->
     {{#each notas}}
-    <tr{{#unless this.lida}} class="nao_lida"{{/unless}}>
+    <tr{{#unless this.lida}} class="nao_lida" {{/unless}}>
         <td>{{this.chave}}</td>
         <td><a href="/nota/consulta/{{this.chave}}">{{this.titulo}}</a></td>
         <td>
@@ -19,8 +19,8 @@
             <a href="/nota/lida/{{this.chave}}">lida</a>
             {{/if}}
         </td>
-    </tr>
-    {{/each}}
+        </tr>
+        {{/each}}
 </table>
 {{else}}
 <div class="aviso_sem_notas">

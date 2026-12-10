@@ -7,20 +7,24 @@ a {
   color: #00B7FF;
 }
 
-table {
+table,
+th,
+td {
   border-collapse: collapse;
-  margin-top: 30px;
-}
-
-table, th, td {
   border: 1px solid black;
 }
 
-th, td {
-  padding: 4px 8px;
+table {
+  margin-top: 80px;
+  width: 80%;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-td:first-child, td:last-child {
+
+
+td:first-child,
+td:last-child {
   text-align: center;
 }
 
@@ -36,7 +40,8 @@ input[name="importancia"] {
   width: 55px;
 }
 
-button, a.botao {
+button,
+a.botao {
   display: inline-block;
   vertical-align: middle;
   font: inherit;
@@ -52,6 +57,7 @@ button, a.botao {
   box-sizing: border-box;
 }
 
-button:hover, a.botao:hover {
+button:hover,
+a.botao:hover {
   background-color: #e5e5e5;
 }
