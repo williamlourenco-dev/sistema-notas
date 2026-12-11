@@ -54,10 +54,12 @@ exports.consulta = async function (req, res) {
     //informação passada como parâmetro na url
     var id = req.params.id
     var nota = await Nota.findByPk(id)
+
     await Nota.update(
         { lida: true },
         { where: { id: id } },
     )
+
     const usuario = await nota.getUsuario();
     const tags = await nota.getTags();
 
