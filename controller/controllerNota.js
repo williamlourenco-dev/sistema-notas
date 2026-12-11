@@ -1,3 +1,4 @@
+const { Op } = require('sequelize');
 const { Nota, Usuario, Tag } = require('../model/modelos.js');
 // cria e já exporta a função que será responsável pela criação de nota
 exports.cria_get = async function (req, res) {
@@ -300,4 +301,21 @@ exports.relatorio = async function (req, res) {
     };
 
     res.render('relatorio', contexto);
+}
+
+// cria e já exporta a função responsável pela consulta às notas mais importantes
+exports.importantes = async function (req, res) {
+    const notas = await Nota.findAll({
+        attributes: ['id', 'titulo', 'importancia'],
+        where: {
+            importancia: { [Op.between]: [4, 5] },
+        },
+    });
+
+    const contexto = {
+        titulo_pagina: "Notas com Maior Importância",
+        notas: notas.map((nota) => nota.dataValues),
+    };
+
+    res.render('notasImportantes', contexto);
 }

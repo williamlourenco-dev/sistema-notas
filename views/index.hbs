@@ -21,6 +21,10 @@
 {{/each}}
 {{else}}
 <br><br>
+{{#if pesquisa}}
+<h4><i>Sem resultados para a pesquisa realizada.</i></h4>
+{{else}}
 <h4><i>Ainda não há nenhuma nota cadastrada.</i></h4>
 <p><a href="/nota/cria">Cadastre a sua primeira nota.</a></p>
+{{/if}}
 {{/if}}

@@ -32,4 +32,7 @@ router.get('/criadados', controllerNota.cria_dados);
 /* GET Relatório de Dados Cadastrados. */
 router.get('/relatorio', controllerNota.relatorio);
 
+/* GET Notas Mais Importantes. */
+router.get('/importantes', controllerNota.importantes);
+
 module.exports = router;
