@@ -1,4 +1,5 @@
 const { Sequelize } = require('sequelize')
+
 const sequelize = new Sequelize(
     'notas', //nome da base de dados
     'root', // nome do usuário do banco de dados

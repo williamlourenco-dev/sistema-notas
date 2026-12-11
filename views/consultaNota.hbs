@@ -3,6 +3,8 @@
 <p>{{texto}}</p>
 <p><b>ID: </b>{{id}}</p>
 <p><b>Importância: </b>{{importancia}}</p>
+<p><b>Tags: </b>{{#if tags}}{{#each tags}}<i class="bi bi-tag"></i> {{this.tag}} {{/each}}{{else}}Nenhuma{{/if}}</p>
+<p><b>Usuário: </b>{{#if usuario}}{{usuario.nome}}{{else}}Não informado{{/if}}</p>
 <hr>
 <div class="mb-4">
     <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalExclusao">Deletar</button>

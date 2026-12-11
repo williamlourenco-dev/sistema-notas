@@ -1,16 +1,39 @@
 <h2 class="titulo">Criação de uma nova nota de texto</h2>
-<form method='POST' action='/nota/cria' class="row">
+<form method='POST' action='/nota/cria' class="row g-3">
     <div class="col-md-6 col-lg-2">
         <label for="importancia" class="form-label">Importância</label>
-        <input type='number' name='importancia' value="" max="5" min="1" class="form-control" />
+        <input type='number' id="importancia" name='importancia' value="" max="5" min="1" class="form-control" required />
     </div>
     <div class="col-md-12 col-lg-10">
         <label for="titulo" class="form-label">Título</label>
-        <input type='text' name='titulo' value="" size="60" class="form-control" />
+        <input type='text' id="titulo" name='titulo' value="" size="60" class="form-control" required />
     </div>
+    <div class="col-md-6">
+        <label for="usuario_id" class="form-label">Usuário</label>
+        {{#if usuarios}}
+        <select id="usuario_id" name="usuario_id" class="form-select" required>
+            {{#each usuarios}}
+            <option value="{{this.id}}">{{this.nome}} {{this.sobrenome}}</option>
+            {{/each}}
+        </select>
+        {{else}}
+        <p class="text-muted mb-0">Nenhum usuário cadastrado. Clique em <a href="/nota/criadados">Criar Dados</a> antes de criar uma nota.</p>
+        {{/if}}
+    </div>
+    {{#if tags}}
+    <div class="col-md-6">
+        <label class="form-label d-block">Tags</label>
+        {{#each tags}}
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" id="tag_{{this.id}}" name="tags" value="{{this.id}}">
+            <label class="form-check-label" for="tag_{{this.id}}">{{this.tag}}</label>
+        </div>
+        {{/each}}
+    </div>
+    {{/if}}
     <div class="col-sm-12">
         <label for="texto" class="form-label">Texto da Nota</label>
-        <textarea rows="5" cols="57" name='texto' class="form-control"></textarea>
+        <textarea rows="5" cols="57" id="texto" name='texto' class="form-control" required></textarea>
     </div>
     <div class="col-sm-12">
         <button type="submit" class="btn btn-primary">Criar</button>

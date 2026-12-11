@@ -1,5 +1,5 @@
-// importação da classe que gerencia as notas na memória
-const Nota = require('../model/modelos.js');
+// importação dos modelos do Sequelize
+const { Nota } = require('../model/modelos.js');
 // cria e já exporta a função que será responsável pela tela principal
 exports.tela_principal = async function (req, res) {
     // lista todas as notas utilizando o método do Sequelize

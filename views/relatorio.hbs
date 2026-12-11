@@ -1,0 +1,30 @@
+<h2 class="mb-4">Relatório de Dados Cadastrados</h2>
+
+<p><b>Usuários Cadastrados: </b>{{totalUsuarios}}</p>
+<p><b>Notas Cadastradas: </b>{{totalNotas}}</p>
+<p><b>Tags Cadastradas: </b>{{totalTags}}</p>
+<hr>
+
+<p class="fw-bold mb-1">Número de Notas de cada Usuário:</p>
+{{#if notasPorUsuario}}
+<div class="mb-3">
+    {{#each notasPorUsuario}}
+    <div><i class="bi bi-person-circle"></i> {{this.nome}}: {{this.quantidade}}</div>
+    {{/each}}
+</div>
+{{else}}
+<p class="text-muted">Nenhum usuário cadastrado.</p>
+{{/if}}
+
+<p class="fw-bold mb-1">Número de Notas de cada Tag:</p>
+{{#if notasPorTag}}
+<div class="mb-4">
+    {{#each notasPorTag}}
+    <div><i class="bi bi-tag"></i> {{this.tag}}: {{this.quantidade}}</div>
+    {{/each}}
+</div>
+{{else}}
+<p class="text-muted mb-4">Nenhuma tag cadastrada.</p>
+{{/if}}
+
+<a href="/">Voltar</a>

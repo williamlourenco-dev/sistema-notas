@@ -26,4 +26,10 @@ router.get('/lida/:id', controllerNota.lida);
 /* GET Nota Não Lida. */
 router.get('/naolida/:id', controllerNota.naolida);
 
+/* GET Povoar Banco de Dados. */
+router.get('/criadados', controllerNota.cria_dados);
+
+/* GET Relatório de Dados Cadastrados. */
+router.get('/relatorio', controllerNota.relatorio);
+
 module.exports = router;
