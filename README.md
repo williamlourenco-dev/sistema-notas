@@ -76,15 +76,3 @@ Definidos em `model/modelos.js`:
 
    Abra `http://localhost:3000` (porta padrão definida em `bin/www`, ou pela variável de ambiente `PORT`). No menu superior, utilize **Criar Dados** para inserir os registros iniciais de usuários, notas e tags.
 
-## Estrutura principal
-
-```text
-├── app.js                  # Configuração do Express e rotas principais
-├── bin/www                 # Ponto de entrada do servidor HTTP
-├── controller/             # Controladores (controllerIndex.js, controllerNota.js)
-├── model/                  # Conexão Sequelize (server.js) e modelos/relacionamentos (modelos.js)
-├── public/                 # Arquivos estáticos (CSS/JS/Bootstrap)
-├── routes/                 # Definição das rotas (rotasIndex.js, rotasNota.js)
-├── views/                  # Templates Handlebars (.hbs)
-└── package.json
-```
