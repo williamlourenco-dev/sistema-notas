@@ -1,12 +1,13 @@
 <h2 class="mb-4">Alteração de nota de texto</h2>
-<form method="POST" action="/nota/altera/{{chave}}" class="row g-3">
+<form method="POST" action="/nota/altera/{{id}}" class="row g-3">
     <div class="col-12 col-md-6 col-lg-2">
-        <label for="chave" class="form-label">Chave</label>
-        <input type="text" class="form-control" id="chave" name="chave" value="{{chave}}" readonly />
+        <label for="id" class="form-label">ID</label>
+        <input type="text" class="form-control" id="id" name="id" value="{{id}}" readonly />
     </div>
     <div class="col-12 col-md-6 col-lg-2">
         <label for="importancia" class="form-label">Importância</label>
-        <input type="number" class="form-control" id="importancia" name="importancia" value="{{importancia}}" min="1" max="5" required />
+        <input type="number" class="form-control" id="importancia" name="importancia" value="{{importancia}}" min="1"
+            max="5" required />
     </div>
     <div class="col-12 col-md-12 col-lg-8">
         <label for="titulo" class="form-label">Título</label>
@@ -24,6 +25,6 @@
     </div>
     <div class="col-12 mt-3">
         <button type="submit" class="btn btn-success">Alterar</button>
-        <a href="/nota/consulta/{{chave}}" class="btn btn-secondary">Cancelar</a>
+        <a href="/nota/consulta/{{id}}" class="btn btn-secondary">Cancelar</a>
     </div>
 </form>

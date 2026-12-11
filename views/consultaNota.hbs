@@ -1,12 +1,12 @@
 <h2 class="mb-4">Consulta a Informações da Nota</h2>
 <p class="fw-bold">{{titulo}}</p>
 <p>{{texto}}</p>
-<p><b>Chave: </b>{{chave}}</p>
+<p><b>ID: </b>{{id}}</p>
 <p><b>Importância: </b>{{importancia}}</p>
 <hr>
 <div class="mb-4">
     <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalExclusao">Deletar</button>
-    <a href="/nota/altera/{{chave}}" class="btn btn-success">Alterar</a>
+    <a href="/nota/altera/{{id}}" class="btn btn-success">Alterar</a>
 </div>
 <a href="/">Voltar</a>
 
@@ -22,7 +22,7 @@
                 Deseja realmente excluir a nota "{{titulo}}"?
             </div>
             <div class="modal-footer">
-                <a href="/nota/deleta/{{chave}}" class="btn btn-danger">Excluir</a>
+                <a href="/nota/deleta/{{id}}" class="btn btn-danger">Excluir</a>
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
             </div>
         </div>

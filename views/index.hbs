@@ -1,32 +1,26 @@
 {{#if notas}}
-<div class="row border bg-light fw-semibold text-center py-2 align-items-center">
-    <div class="d-none d-lg-block col-lg-2">Chave</div>
-    <div class="col-12 col-md-10 col-lg-8">Título</div>
-    <div class="d-none d-md-block col-md-2">Alterar Status</div>
+<div class="row border p-1 bg-light">
+    <div class="col-2 d-none d-md-block text-center">Chave</div>
+    <div class="col text-center">Título</div>
+    <div class="col-2 d-none d-sm-block text-center">Alterar Status</div>
 </div>
-<!-- each é como um laço for, percorrendo todas as notas -->
 {{#each notas}}
-<div
-    class="row border-start border-end border-bottom py-2 align-items-center linha-nota {{#unless this.lida}}nao_lida{{/unless}}">
-    <div class="d-none d-lg-block col-lg-2 text-center">{{this.chave}}</div>
-    <div class="col-12 col-md-10 col-lg-8">
-        <a href="/nota/consulta/{{this.chave}}" class="text-decoration-none">{{this.titulo}}</a>
-    </div>
-    <div class="d-none d-md-block col-md-2 text-center">
-        {{#if this.lida}}
-        <a href="/nota/naolida/{{this.chave}}" title="Marcar como não lida"><i class="bi bi-envelope-open"></i></a>
-        {{else}}
-        <a href="/nota/lida/{{this.chave}}" title="Marcar como lida"><i class="bi bi-envelope-fill"></i></a>
-        {{/if}}
-    </div>
+<div class="row border p-1">
+    {{#if this.lida}}
+    <div class="col-2 d-none d-md-block">{{this.id}}</div>
+    <div class="col"><a href="/nota/consulta/{{this.id}}" class="limpo">{{this.titulo}}</a></div>
+    <div class="col-2 d-none d-sm-block text-center"><a href="/nota/naolida/{{this.id}}" class="limpo"><i
+                class="bi bi-envelope-fill"></i></a></div>
+    {{else}}
+    <div class="col-2 d-none d-md-block"><b>{{this.id}}</b></div>
+    <div class="col"><b><a href="/nota/consulta/{{this.id}}" class="limpo">{{this.titulo}}</a></b></div>
+    <div class="col-2 d-none d-sm-block text-center"><a href="/nota/lida/{{this.id}}" class="limpo"><i
+                class="bi bi-envelope-open"></i></a></div>
+    {{/if}}
 </div>
 {{/each}}
 {{else}}
-<div class="aviso_sem_notas">
-    <p><b><i>Ainda não há nenhuma nota cadastrada.</i></b></p>
-    <p>
-        <a href="/nota/cria">Cadastre a sua primeira nota</a> ou
-        <a href="/nota/criateste">crie notas de teste</a>.
-    </p>
-</div>
+<br><br>
+<h4><i>Ainda não há nenhuma nota cadastrada.</i></h4>
+<p><a href="/nota/cria">Cadastre a sua primeira nota.</a></p>
 {{/if}}
